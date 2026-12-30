@@ -132,6 +132,60 @@
   color: var(--success);
 }
 
+/* ---------------------------------------------------------------------------
+ * 落地页 Hero 视觉件（统一放这里、全部从语义令牌派生，不写死某家租户品牌色）
+ *   - .barbell-*          hero@centered 的杠铃图（21st.dev「3D Barbell Loader Hero」的 2D 令牌版）
+ *   - .editorial-band-*   hero@editorial 顶部横向“刊头图带”的渐变与下沿渐隐
+ * ------------------------------------------------------------------------- */
+
+.barbell-display {
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.barbell-rim {
+  background: color-mix(in oklab, var(--primary) 52%, #000000);
+  box-shadow: 0 1.4rem 2.6rem -1.2rem color-mix(in oklab, #000000 60%, transparent);
+}
+
+.barbell-plate {
+  background:
+    radial-gradient(circle at 34% 28%, color-mix(in oklab, var(--primary) 55%, #ffffff) 0%, transparent 46%),
+    radial-gradient(circle at 68% 78%, color-mix(in oklab, var(--primary) 58%, #000000) 0%, transparent 62%),
+    var(--primary);
+  box-shadow:
+    inset 0 0.45rem 1rem color-mix(in oklab, #ffffff 26%, transparent),
+    inset 0 -0.65rem 1.3rem color-mix(in oklab, #000000 30%, transparent);
+}
+
+.barbell-bar {
+  background: linear-gradient(180deg, #ffffff 0%, color-mix(in oklab, var(--foreground) 28%, #ffffff) 46%, #ffffff 100%);
+  box-shadow: 0 0.7rem 1.1rem -0.4rem color-mix(in oklab, #000000 45%, transparent);
+}
+
+.barbell-hub {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff 0%,
+    color-mix(in oklab, var(--foreground) 30%, #ffffff) 58%,
+    color-mix(in oklab, var(--foreground) 55%, #ffffff) 100%
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 35%, #ffffff);
+}
+
+.editorial-band-art {
+  background:
+    radial-gradient(46% 92% at 66% 84%, color-mix(in oklab, var(--primary) 34%, transparent), transparent 70%),
+    radial-gradient(58% 100% at 10% 0%, color-mix(in oklab, var(--foreground) 14%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in oklab, var(--card) 78%, var(--primary)) 0%, var(--card) 46%, var(--background) 100%);
+}
+
+.editorial-band-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000000 52%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 52%, transparent 100%);
+}
+
 /* 终端样式的 JSON / HTTP 响应展示框 */
 .terminal-box {
   border-radius: var(--input-radius);

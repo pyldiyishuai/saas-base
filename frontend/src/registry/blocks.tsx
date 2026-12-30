@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, Clock, Heart, Quote, ShieldCheck, Sparkles, Users } from 'lucide-react'
 
@@ -34,7 +34,7 @@ export interface BlockRenderContext {
   brand: BrandConfig
 }
 
-type CtaVariant = 'default' | 'secondary' | 'outline' | 'ghost'
+type CtaVariant = 'default' | 'secondary' | 'outline' | 'ghost' | 'link'
 type CtaSize = 'sm' | 'default' | 'lg'
 
 function isSafeHref(href: string): boolean {
@@ -138,33 +138,356 @@ function SectionIntro({
 // hero
 // ---------------------------------------------------------------------------
 
-function HeroShowcase({ brand }: { brand: BrandConfig }) {
+const HERO_CHIPS = ['选时间预约', '会员档案', '价格透明'] as const
+const BOOKING_DAYS = ['一', '二', '三', '四', '五', '六', '日'] as const
+const BOOKING_SLOTS = ['10:00', '11:30', '14:00', '16:30', '18:00'] as const
+
+/**
+ * hero@split：按 21st.dev「Split Hero With Image Cards」(@felipemenezes098 / hero-08, MIT) 改写。
+ * 上排左标题、右文案 + CTA，下排两张 16:10 的“图卡”：左卡沿用 .hero-showcase 品牌渐变（反白叠字），
+ * 右卡用语义令牌拼出预约面板插画。不引用外链图片、不新增依赖（去掉 react-wrap-balancer / radix avatar）。
+ */
+function HeroSplitCards({ p, brand }: { p: HeroBlock['props']; brand: BrandConfig }) {
   return (
-    <div className="hero-showcase relative flex min-h-[21rem] flex-col justify-between overflow-hidden rounded-[calc(var(--card-radius)+0.3rem)] p-7 text-primary-foreground sm:p-9">
-      <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full border border-white/15" aria-hidden />
-      <div className="pointer-events-none absolute -right-8 -top-12 size-44 rounded-full border border-white/20" aria-hidden />
-      <div className="relative flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="flex size-11 items-center justify-center rounded-[calc(var(--button-radius)+0.1rem)] bg-white/15 font-display text-xl font-bold backdrop-blur">
-            {brand.logoText}
-          </div>
+    <div className="pt-12 pb-16 md:pt-16 md:pb-24">
+      <Container>
+        <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
-            <div className="text-sm font-semibold leading-tight">{brand.displayName}</div>
-            <div className="text-xs uppercase tracking-[0.2em] opacity-70">Member Portal</div>
+            {p.kicker && <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-primary">{p.kicker}</p>}
+            <h1 className="text-balance font-display text-4xl font-semibold leading-[1.07] tracking-tight text-foreground sm:text-5xl lg:text-[3.6rem]">
+              {p.title}
+            </h1>
+          </div>
+          <div className="flex flex-col items-start gap-5">
+            {p.subtitle && <p className="max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">{p.subtitle}</p>}
+            {(p.primaryCta || p.secondaryCta) && (
+              <div className="flex flex-wrap items-center gap-3">
+                {p.primaryCta && <CtaLink cta={p.primaryCta} size="lg" />}
+                {p.secondaryCta && <CtaLink cta={p.secondaryCta} variant="outline" size="lg" />}
+              </div>
+            )}
+            {p.footnote && (
+              <p className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+                <Sparkles className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden />
+                <span>{p.footnote}</span>
+              </p>
+            )}
           </div>
         </div>
-        <span className="rounded-full border border-white/25 px-3 py-1 text-[11px] tracking-wide opacity-90">在线预约</span>
-      </div>
-      <div className="relative py-8">
-        <p className="font-display text-2xl font-semibold leading-snug sm:text-[1.75rem]">{brand.welcomeText}</p>
-        {brand.subText && <p className="mt-3 max-w-sm text-sm leading-relaxed opacity-80">{brand.subText}</p>}
-      </div>
-      <div className="relative grid grid-cols-3 gap-2 text-center text-xs">
-        {['选时间预约', '会员档案', '价格透明'].map((label) => (
-          <div key={label} className="rounded-[var(--button-radius)] bg-white/12 px-2 py-2.5 font-medium backdrop-blur-sm">
-            {label}
+
+        <div className="mt-12 grid gap-5 sm:mt-14 md:grid-cols-2 md:gap-6">
+          <article className="hero-showcase relative isolate flex aspect-[16/10] flex-col justify-between overflow-hidden rounded-[calc(var(--card-radius)+0.15rem)] bg-primary p-6 text-primary-foreground sm:p-8">
+            <div className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full border border-primary-foreground/15" aria-hidden />
+            <div className="pointer-events-none absolute -right-6 -top-10 size-40 rounded-full border border-primary-foreground/20" aria-hidden />
+            <div className="relative flex items-center justify-between gap-4">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-[calc(var(--button-radius)+0.1rem)] bg-primary-foreground/15 font-display text-lg font-bold backdrop-blur">
+                  {brand.logoText}
+                </div>
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-semibold leading-tight">{brand.displayName}</div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] opacity-70">Member Portal</div>
+                </div>
+              </div>
+              <span className="shrink-0 rounded-full border border-primary-foreground/25 px-3 py-1 text-[11px] tracking-wide opacity-90">
+                在线预约
+              </span>
+            </div>
+            <div className="relative py-2">
+              <p className="font-display text-2xl font-semibold leading-snug sm:text-[1.65rem]">{brand.welcomeText}</p>
+              {brand.subText && <p className="mt-2 max-w-sm text-sm leading-relaxed opacity-80">{brand.subText}</p>}
+            </div>
+            <div className="relative grid grid-cols-3 gap-2 text-center text-[11px] sm:text-xs">
+              {HERO_CHIPS.map((label) => (
+                <div key={label} className="rounded-[var(--button-radius)] bg-primary-foreground/10 px-2 py-2 font-medium backdrop-blur-sm">
+                  {label}
+                </div>
+              ))}
+            </div>
+          </article>
+
+          <article className="relative isolate flex aspect-[16/10] flex-col justify-between overflow-hidden rounded-[calc(var(--card-radius)+0.15rem)] border border-[var(--border)] bg-card p-6 text-foreground shadow-elevated sm:p-8">
+            <div className="pointer-events-none absolute -right-14 -top-14 size-44 rounded-full bg-accent" aria-hidden />
+            <div className="pointer-events-none absolute -right-4 -top-4 size-24 rounded-full border border-primary/25" aria-hidden />
+            <div className="relative">
+              <h3 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">本周可约</h3>
+              <p className="mt-1 text-sm text-muted-foreground">选好时间，到店直接开始</p>
+            </div>
+            <div className="relative space-y-3">
+              <div className="grid grid-cols-7 gap-1.5">
+                {BOOKING_DAYS.map((day, i) => (
+                  <div
+                    key={day}
+                    className={cn(
+                      'flex flex-col items-center gap-1 rounded-[var(--button-radius)] py-2 text-xs font-medium',
+                      i === 3 ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground',
+                    )}
+                  >
+                    <span className="text-[10px] opacity-70">{day}</span>
+                    <span className={cn('size-1.5 rounded-full', i === 3 ? 'bg-primary-foreground' : 'bg-primary/30')} aria-hidden />
+                  </div>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {BOOKING_SLOTS.map((slot, i) => (
+                  <span
+                    key={slot}
+                    className={cn(
+                      'rounded-full border px-3 py-1 text-xs font-medium tabular-nums',
+                      i === 1 ? 'border-primary bg-primary text-primary-foreground' : 'border-[var(--border)] text-muted-foreground',
+                    )}
+                  >
+                    {slot}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <p className="relative flex items-center gap-2 text-xs text-muted-foreground">
+              <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+              还有 3 个时段可约 —— 预约成功会同步到会员档案
+            </p>
+          </article>
+        </div>
+      </Container>
+    </div>
+  )
+}
+
+const BARBELL_PLATES = [25, 20, 15, 10, 5] as const
+const BAR_WEIGHT_KG = 20
+const BARBELL_HOLD_MS = 1100
+
+/**
+ * hero@centered：按 21st.dev「3D Barbell Loader Hero」(@emiralbayrak038 / barbell-loader, MIT) 的版式与交互概念改写：
+ * 大字标题 + 杠铃片 + 重量片选择 + 长按举起。原组件用 Three.js；这里不引新依赖，用语义令牌 + CSS 重画 2D 版。
+ */
+function BarbellHero({ p, brand }: { p: HeroBlock['props']; brand: BrandConfig }) {
+  const [plates, setPlates] = useState<number[]>([25, 20])
+  const [hold, setHold] = useState<'idle' | 'holding' | 'lifted'>('idle')
+  const timers = useRef<number[]>([])
+
+  const clearTimers = () => {
+    timers.current.forEach((id) => window.clearTimeout(id))
+    timers.current = []
+  }
+  useEffect(() => clearTimers, [])
+
+  const totalKg = BAR_WEIGHT_KG + plates.reduce((sum, w) => sum + w * 2, 0)
+  const totalLb = Math.round(totalKg * 2.20462)
+  const maxPlate = plates.length > 0 ? Math.max(...plates) : 0
+
+  const togglePlate = (w: number) => {
+    setPlates((cur) => (cur.includes(w) ? cur.filter((x) => x !== w) : [...cur, w]))
+  }
+
+  const startHold = () => {
+    if (hold !== 'idle') return
+    clearTimers()
+    setHold('holding')
+    timers.current.push(
+      window.setTimeout(() => {
+        setHold('lifted')
+        timers.current.push(window.setTimeout(() => setHold('idle'), 1200))
+      }, BARBELL_HOLD_MS),
+    )
+  }
+
+  const cancelHold = () => {
+    if (hold === 'holding') {
+      clearTimers()
+      setHold('idle')
+    }
+  }
+
+  const holdLabel = hold === 'holding' ? '稳住…' : hold === 'lifted' ? '漂亮！' : '长按举起'
+
+  return (
+    <div className="pt-8 pb-16 md:pt-12 md:pb-24">
+      <Container>
+        <div className="relative overflow-hidden rounded-[calc(var(--card-radius)+0.3rem)] bg-primary text-primary-foreground shadow-elevated">
+          <div className="pointer-events-none absolute -left-24 top-1/3 size-72 rounded-full border border-primary-foreground/10" aria-hidden />
+          <div className="pointer-events-none absolute -right-28 -top-28 size-80 rounded-full border border-primary-foreground/10" aria-hidden />
+          <div className="relative grid gap-6 px-6 pt-8 sm:px-10 sm:pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-2">
+            <div className="flex min-w-0 flex-col justify-between gap-8">
+              <div>
+                {p.kicker && (
+                  <p className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 px-3 py-1 text-[11px] font-medium tracking-wide text-primary-foreground/85">
+                    <span className="size-1.5 rounded-full bg-primary-foreground" aria-hidden />
+                    {p.kicker}
+                  </p>
+                )}
+                <h1 className="barbell-display mt-5 text-pretty font-display text-[2.9rem] text-primary-foreground sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.1rem]">
+                  {p.title}
+                </h1>
+              </div>
+              <div className="max-w-md">
+                {p.subtitle && <p className="text-sm leading-relaxed text-primary-foreground/85 sm:text-base">{p.subtitle}</p>}
+                {(p.primaryCta || p.secondaryCta) && (
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    {p.primaryCta && (
+                      <CtaLink cta={p.primaryCta} size="lg" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90" />
+                    )}
+                    {p.secondaryCta && (
+                      <CtaLink
+                        cta={p.secondaryCta}
+                        variant="outline"
+                        size="lg"
+                        className="border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+                      />
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="relative flex min-h-[15rem] min-w-0 items-center justify-center sm:min-h-[19rem]" aria-hidden="true">
+              <div
+                className={cn(
+                  // 移动端宽度必须小于卡片内宽（72vw ≤ 310px@390），否则单列 grid 会被 24rem 撑宽把左侧文字裁掉
+                  'relative w-[72vw] max-w-[17rem] shrink-0 rotate-[-12deg] transition-transform duration-500 ease-out sm:w-[29rem] sm:max-w-none lg:w-full lg:max-w-[29rem]',
+                  hold === 'lifted' && '-translate-y-4',
+                )}
+              >
+                <div className="barbell-bar absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 rounded-full" />
+                <div className="relative mx-auto size-44 sm:size-60">
+                  <div className="barbell-rim absolute inset-0 rounded-full" />
+                  <div className="barbell-plate absolute inset-[9%] rounded-full">
+                    <svg viewBox="0 0 200 200" className="absolute inset-0 size-full">
+                      <defs>
+                        <path id="barbell-arc-top" d="M 44 100 A 56 56 0 0 1 156 100" />
+                        <path id="barbell-arc-bottom" d="M 44 100 A 56 56 0 0 0 156 100" />
+                      </defs>
+                      <text className="fill-primary-foreground" style={{ fontSize: 21, fontWeight: 800, letterSpacing: '0.16em' }}>
+                        <textPath href="#barbell-arc-top" startOffset="50%" textAnchor="middle">
+                          {brand.logoText}
+                        </textPath>
+                      </text>
+                      <text className="fill-primary-foreground" style={{ fontSize: 17, fontWeight: 700, letterSpacing: '0.08em' }}>
+                        <textPath href="#barbell-arc-bottom" startOffset="50%" textAnchor="middle">
+                          {maxPlate > 0 ? `${maxPlate} KG` : '0 KG'}
+                        </textPath>
+                      </text>
+                    </svg>
+                    <div className="barbell-hub absolute left-1/2 top-1/2 size-12 -translate-x-1/2 -translate-y-1/2 rounded-full sm:size-14" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        ))}
+
+          <div className="relative mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-primary-foreground/15 px-6 py-5 sm:px-10">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <div className="min-w-[6.5rem]">
+                <div className="barbell-display font-display text-3xl leading-none text-primary-foreground sm:text-4xl">
+                  {totalKg} <span className="text-base font-bold sm:text-lg">kg</span>
+                </div>
+                <div className="mt-1 text-[11px] text-primary-foreground/70">{totalLb} lb · 每侧可选杠铃片</div>
+              </div>
+              <div className="flex items-center gap-1.5" role="group" aria-label="杠铃片重量（每侧）">
+                {BARBELL_PLATES.map((w) => {
+                  const on = plates.includes(w)
+                  return (
+                    <button
+                      key={w}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => togglePlate(w)}
+                      className={cn(
+                        'flex size-9 items-center justify-center rounded-full border text-xs font-bold tabular-nums transition-colors sm:size-10',
+                        on
+                          ? 'border-primary-foreground bg-primary-foreground text-primary'
+                          : 'border-primary-foreground/40 text-primary-foreground/80 hover:border-primary-foreground hover:text-primary-foreground',
+                      )}
+                    >
+                      {w}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+            <button
+              type="button"
+              onPointerDown={(e) => {
+                e.preventDefault()
+                startHold()
+              }}
+              onPointerUp={cancelHold}
+              onPointerLeave={cancelHold}
+              onPointerCancel={cancelHold}
+              onKeyDown={(e) => {
+                if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+                  e.preventDefault()
+                  startHold()
+                }
+              }}
+              onKeyUp={(e) => {
+                if (e.key === ' ' || e.key === 'Enter') cancelHold()
+              }}
+              onContextMenu={(e) => e.preventDefault()}
+              className="relative h-11 min-w-[8.5rem] touch-none overflow-hidden rounded-full bg-foreground px-6 text-sm font-semibold text-background shadow-elevated select-none"
+            >
+              <span
+                aria-hidden
+                className="absolute inset-y-0 left-0 bg-primary-foreground/25 transition-[width] ease-linear"
+                style={{
+                  width: hold === 'idle' ? '0%' : '100%',
+                  transitionDuration: hold === 'holding' ? `${BARBELL_HOLD_MS}ms` : '200ms',
+                }}
+              />
+              <span className="relative">{holdLabel}</span>
+            </button>
+          </div>
+        </div>
+
+        {p.footnote && (
+          <p className="mx-auto mt-6 flex max-w-xl items-start justify-center gap-2 text-left text-xs leading-relaxed text-muted-foreground">
+            <Sparkles className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden />
+            <span>{p.footnote}</span>
+          </p>
+        )}
+      </Container>
+    </div>
+  )
+}
+
+/**
+ * hero@editorial：按 21st.dev「Editorial Image Hero」(@felipemenezes098 / hero-07, MIT) 改写。
+ * 顶部整幅横向“刊头图带”——不用外链照片，改用令牌渐变 + 内联 SVG（日出 / 蒸汽 / 山丘）绘制；
+ * 图带下沿渐隐进背景，下方 12 栏：左栏 tagline，右栏衬线大标题 + 描述 + CTA。
+ */
+function HeroEditorialBand() {
+  return (
+    <div className="editorial-band-fade relative h-[clamp(13rem,33vw,27rem)] w-full overflow-hidden" aria-hidden="true">
+      <div className="editorial-band-art absolute inset-0">
+        <svg className="absolute inset-0 size-full" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <radialGradient id="eb-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="var(--primary)" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="790" cy="300" r="330" fill="url(#eb-glow)" />
+          <circle cx="790" cy="296" r="128" fill="var(--primary)" />
+          <g stroke="var(--foreground)" strokeOpacity="0.42" strokeWidth="2.5" strokeLinecap="round">
+            <path d="M 640 300 C 600 254 676 226 636 176 C 608 140 650 108 630 70" />
+            <path d="M 790 250 C 752 210 822 186 788 140 C 766 110 796 88 784 58" />
+            <path d="M 940 300 C 900 254 976 226 936 176 C 908 140 950 108 930 70" strokeOpacity="0.28" />
+          </g>
+          <path
+            d="M 0 322 C 170 286 300 306 452 286 C 606 266 720 318 880 300 C 1010 286 1118 302 1200 288 L 1200 420 L 0 420 Z"
+            fill="var(--card)"
+            fillOpacity="0.55"
+          />
+          <path
+            d="M 0 352 C 150 322 330 344 500 332 C 690 318 830 356 1010 338 C 1100 330 1160 338 1200 334 L 1200 420 L 0 420 Z"
+            fill="var(--card)"
+            fillOpacity="0.85"
+          />
+          <path
+            d="M 0 386 C 210 362 420 380 640 372 C 850 364 1010 386 1200 370 L 1200 420 L 0 420 Z"
+            fill="var(--background)"
+          />
+        </svg>
       </div>
     </div>
   )
@@ -175,7 +498,7 @@ function HeroBlockView({ block, brand }: { block: HeroBlock; brand: BrandConfig 
 
   if (block.variant === 'editorial') {
     return (
-      <div className="pt-10 pb-16 md:pt-16 md:pb-24">
+      <div className="pt-8 pb-16 md:pb-24">
         <Container>
           <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] pb-4 text-[11px] font-medium uppercase tracking-[0.28em] text-muted-foreground">
             <span className="text-primary">{p.kicker || 'Editorial'}</span>
@@ -184,28 +507,38 @@ function HeroBlockView({ block, brand }: { block: HeroBlock; brand: BrandConfig 
             </span>
             <span>Est. 2026</span>
           </div>
-          <div className="grid gap-10 pt-12 md:grid-cols-[1fr_14rem] md:gap-14 md:pt-16">
-            <div>
-              <h1 className="ink-display font-display text-[2.6rem] leading-[1.08] text-foreground sm:text-6xl lg:text-[4.6rem]">
+        </Container>
+
+        <div className="mt-6">
+          <HeroEditorialBand />
+        </div>
+
+        <Container>
+          <div className="grid gap-8 pt-8 md:pt-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-4">
+              {brand.footerNote && <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">{brand.footerNote}</p>}
+              {p.footnote && <p className="mt-4 max-w-xs text-xs leading-relaxed text-muted-foreground/80">{p.footnote}</p>}
+            </div>
+            <div className="lg:col-span-7 lg:col-start-6">
+              <h1 className="ink-display text-balance font-display text-[2.6rem] leading-[1.06] tracking-tight text-foreground sm:text-6xl lg:text-[4.3rem]">
                 {p.title}
               </h1>
-              {p.subtitle && <p className="mt-7 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{p.subtitle}</p>}
+              {p.subtitle && <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">{p.subtitle}</p>}
               {(p.primaryCta || p.secondaryCta) && (
-                <div className="mt-10 flex flex-wrap items-center gap-3">
+                <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
                   {p.primaryCta && <CtaLink cta={p.primaryCta} size="lg" />}
-                  {p.secondaryCta && <CtaLink cta={p.secondaryCta} variant="outline" size="lg" />}
+                  {p.secondaryCta && (
+                    <CtaLink
+                      cta={p.secondaryCta}
+                      variant="link"
+                      size="lg"
+                      className="h-auto px-0 text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+                    />
+                  )}
                 </div>
               )}
             </div>
-            <aside className="hidden flex-col justify-between border-l border-[var(--border)] pl-8 md:flex">
-              <div>
-                <div className="font-display text-6xl leading-none text-primary">{brand.logoText}</div>
-                <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{brand.welcomeText}</p>
-              </div>
-              {p.footnote && <p className="mt-10 text-xs leading-relaxed text-muted-foreground">{p.footnote}</p>}
-            </aside>
           </div>
-          {p.footnote && <p className="mt-8 text-xs leading-relaxed text-muted-foreground md:hidden">{p.footnote}</p>}
           <div className="editorial-rule mt-12 pt-5 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
             Keep scrolling — menu, story &amp; reservations below
           </div>
@@ -215,87 +548,11 @@ function HeroBlockView({ block, brand }: { block: HeroBlock; brand: BrandConfig 
   }
 
   if (block.variant === 'centered') {
-    return (
-      <div className="pt-14 pb-16 md:pt-24 md:pb-24">
-        <Container className="text-center">
-          {p.kicker && (
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-card/70 px-3.5 py-1.5 text-xs font-medium tracking-wide text-primary">
-              <span className="size-1.5 rounded-full bg-primary" aria-hidden />
-              {p.kicker}
-            </div>
-          )}
-          <h1 className="mx-auto max-w-4xl font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            {p.title}
-          </h1>
-          {p.subtitle && <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{p.subtitle}</p>}
-          {(p.primaryCta || p.secondaryCta) && (
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              {p.primaryCta && <CtaLink cta={p.primaryCta} size="lg" />}
-              {p.secondaryCta && <CtaLink cta={p.secondaryCta} variant="outline" size="lg" />}
-            </div>
-          )}
-          {p.footnote && (
-            <p className="mx-auto mt-8 flex max-w-xl items-start justify-center gap-2 text-left text-xs leading-relaxed text-muted-foreground">
-              <Sparkles className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden />
-              <span>{p.footnote}</span>
-            </p>
-          )}
-          <div className="mx-auto mt-14 max-w-3xl overflow-hidden rounded-[calc(var(--card-radius)+0.15rem)] border border-[var(--border)] bg-card shadow-elevated">
-            <div className="flex items-center gap-1.5 border-b border-[var(--border)] px-4 py-3">
-              <span className="size-2.5 rounded-full bg-primary/70" aria-hidden />
-              <span className="size-2.5 rounded-full bg-primary/35" aria-hidden />
-              <span className="size-2.5 rounded-full bg-primary/15" aria-hidden />
-              <span className="ml-3 truncate font-mono text-[11px] text-muted-foreground">{brand.displayName.toLowerCase().replace(/\s+/g, '-')}.saas-base</span>
-            </div>
-            <div className="flex flex-col items-start gap-4 p-6 text-left sm:flex-row sm:items-center">
-              <div className="flex size-14 shrink-0 items-center justify-center rounded-[var(--button-radius)] bg-primary font-display text-2xl font-bold text-primary-foreground">
-                {brand.logoText}
-              </div>
-              <div>
-                <div className="font-display text-lg font-semibold text-foreground">{brand.welcomeText}</div>
-                {brand.subText && <div className="mt-1 text-sm leading-relaxed text-muted-foreground">{brand.subText}</div>}
-              </div>
-            </div>
-          </div>
-        </Container>
-      </div>
-    )
+    return <BarbellHero p={p} brand={brand} />
   }
 
   // split（默认）
-  return (
-    <div className="pt-12 pb-16 md:pt-20 md:pb-24">
-      <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
-            {p.kicker && (
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-card/70 px-3.5 py-1.5 text-xs font-medium tracking-wide text-primary">
-                <span className="size-1.5 rounded-full bg-primary" aria-hidden />
-                {p.kicker}
-              </div>
-            )}
-            <h1 className="font-display text-4xl font-semibold leading-[1.12] tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem]">
-              {p.title}
-            </h1>
-            {p.subtitle && <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">{p.subtitle}</p>}
-            {(p.primaryCta || p.secondaryCta) && (
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                {p.primaryCta && <CtaLink cta={p.primaryCta} size="lg" />}
-                {p.secondaryCta && <CtaLink cta={p.secondaryCta} variant="outline" size="lg" />}
-              </div>
-            )}
-            {p.footnote && (
-              <p className="mt-8 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
-                <Sparkles className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden />
-                <span>{p.footnote}</span>
-              </p>
-            )}
-          </div>
-          <HeroShowcase brand={brand} />
-        </div>
-      </Container>
-    </div>
-  )
+  return <HeroSplitCards p={p} brand={brand} />
 }
 
 // ---------------------------------------------------------------------------

@@ -92,7 +92,7 @@
 
 ## 3. 21st.dev 组件接入规范
 
-21st.dev（https://21st.dev ）是 shadcn/ui 风格的 React + TypeScript + Tailwind 组件注册表，组件通常带 `"use client"`、Tailwind 默认色板与 `framer-motion`/`motion` 动画。本基座**计划**把 21st.dev 作为租户侧视觉组件的主要来源（配合已经手写的 `components/ui/*` 打底），但截至本文档编写时**尚未复制任何 21st.dev 组件**（拉取需要 API key，免费账号每日次数有限）。接入时必须遵守以下步骤：
+21st.dev（https://21st.dev ）是 shadcn/ui 风格的 React + TypeScript + Tailwind 组件注册表，组件通常带 `"use client"`、Tailwind 默认色板与 `framer-motion`/`motion` 动画。本基座把 21st.dev 作为租户侧视觉组件的主要参考来源（配合已经手写的 `components/ui/*` 打底）。截至 2026-12-30，落地页三个 hero 变体已按 21st.dev 三个 hero 组件参考改写（见 §4），其余组件仍为手写；**没有整段复制任何组件的源码文件**。接入时必须遵守以下步骤：
 
 ### 3.1 合入前检查
 
@@ -136,11 +136,15 @@
 
 ## 4. 外部组件登记表
 
-> 当前为空：**尚未复制任何 21st.dev 或其他外部仓库的组件**。下表为首次合入时追加的模板。
+> 2026-12-30 起：落地页三个 hero 变体按 21st.dev 的三份 hero 参考**重写为原创实现**（未复制外部源码文件）。
+> License 来源说明：`find({id})` 返回的源码载荷没有 License 字段，下表 License 以组件公开页（`https://21st.dev/@<author>/components/<slug>`）顶部的 License 声明为准（三份均为 MIT）。
+> 第 3 行 B 店参考组件当日源码解锁次数已用完（`unlock_limit_reached`，每日 2 次），只依据公开页描述与预览图实现 2D 版，未拿到源码；解锁额度重置后如需对照可再补一轮 diff。
 
 | 合入日期 | 组件（仓库路径） | 来源 URL / 作者 | License | 改动摘要 | 语义令牌化 | 引入的新依赖 |
 |---|---|---|---|---|---|---|
-| _（暂无）_ | | | | | | |
+| 2026-12-30 | `registry/blocks.tsx` → `HeroSplitCards`（`hero@split`，A 店首屏） | https://21st.dev/@felipemenezes098/components/hero-08 · @felipemenezes098（Split Hero With Image Cards） | MIT（组件页声明） | 按参考版式**改写**：上排左标题 / 右副标题 + 主次 CTA + 脚注；下排两张 `aspect-[16/10]` 图卡（左：品牌渐变卡 `.hero-showcase`，右：预约面板插画卡）。无外链图片；去掉 `react-wrap-balancer`（改 `text-balance`）、`@radix-ui/react-avatar`（改首字母圆徽）与演示 mock 文案；接入真实 `brand` / hero props | 是（`bg-card`/`bg-primary`/`text-primary-foreground`/`text-muted-foreground`/`border-[var(--border)]`、`rounded-[var(--card-radius)]` 等；无默认色板与品牌硬编码） | 无 |
+| 2026-12-30 | `registry/blocks.tsx` → `HeroEditorialBand` + `hero@editorial`（C 店首屏） | https://21st.dev/@felipemenezes098/components/hero-07 · @felipemenezes098（Editorial Image Hero） | MIT（组件页声明） | 按参考版式**改写**：顶部通栏横向「刊头图带」（令牌渐变 + 内联 SVG 日出/蒸汽/山丘，下沿渐隐 `.editorial-band-fade`）；下方 12 栏网格：左 4 栏 tagline（`footerNote` + 脚注），右 6 栏 `.ink-display` 衬线大标题 + 副标题 + 主按钮 / 链接式次按钮；保留顶部刊头线与底部 `.editorial-rule`。无外链图片；去掉 `react-wrap-balancer` 与 mock 文案 | 是（`--primary`/`--foreground`/`--card`/`--background` 经 `color-mix` 派生；`text-muted-foreground`、`border-[var(--border)]`；无品牌硬编码） | 无 |
+| 2026-12-30 | `registry/blocks.tsx` → `BarbellHero`（`hero@centered`，B 店首屏） | https://21st.dev/@emiralbayrak038/components/barbell-loader · Emirhan Albayrak（3D Barbell Loader Hero） | MIT（组件页声明；**未取到源码**：当日解锁上限，仅参考公开描述与预览图） | **原创实现**，只借鉴版式与交互概念：品牌色大卡内超大粗体标题 + 2D 杠铃片（CSS/SVG 绘制，弧排 logo 与最大片重）；底部条显示总重量（kg/lb）、每侧杠铃片多选（25/20/15/10/5，可点击）与「长按举起」按钮（按住约 1.1s 触发抬起反馈）。原组件用 Three.js，这里不引入 `three`；保留 `.barbell-*` 样式在 `src/index.css`，且不渲染 `.hero-showcase` | 是（`bg-primary`/`text-primary-foreground`/`text-background`/`bg-foreground`、`.barbell-*` 由 `--primary`/`--foreground` `color-mix` 派生） | 无 |
 
 ---
 

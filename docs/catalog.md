@@ -20,7 +20,7 @@
 
 | ID | 名称 | 定位 | 关键视觉 | 推荐搭配（仅推荐） |
 |---|---|---|---|---|
-| `default` | Default | 明亮、清爽的通用商业主题 | 白卡片 `#ffffff`、大圆角（卡片 `1.1rem` / 输入框 `0.65rem`）、双径向柔和品牌色渐变 `.page-canvas`、无衬线字体、毛玻璃 `.site-header`、Hero 右侧品牌渐变面板 `.hero-showcase`、登录页左侧渐变品牌面板 `.login-brand-panel` | `loginTemplate=split` · `buttonShape=rounded` |
+| `default` | Default | 明亮、清爽的通用商业主题 | 白卡片 `#ffffff`、大圆角（卡片 `1.1rem` / 输入框 `0.65rem`）、双径向柔和品牌色渐变 `.page-canvas`、无衬线字体、毛玻璃 `.site-header`、Hero 图卡区品牌渐变卡 `.hero-showcase`、登录页左侧渐变品牌面板 `.login-brand-panel` | `loginTemplate=split` · `buttonShape=rounded` |
 | `ink` | Ink | 墨色杂志风 | 深色卡片 `#151210`、暖灰弱文本 `#a8a29e`、近直角（`0.25rem`）、中文衬线展示字体（Noto Serif SC / Songti SC / STSong / SimSun / Georgia）、橙色径向光晕、纸张噪点 `.theme-noise`、栏目双线 `.editorial-rule`、衬线加粗标题 `.ink-display`、更亮的 `--danger/--success` | `loginTemplate=editorial` · `buttonShape=pill` |
 
 未知 `themePack` → 前端回退 `default`。
@@ -86,9 +86,9 @@ props 的完整类型 / 长度 / 数量规则见 [`config-schema.md`](./config-s
 ### 5.1 各变体的版式说明
 
 **hero**
-- `split`：左右两栏。左：kicker 徽标、`title` 大标题、`subtitle`、主/次按钮、`footnote`；右：品牌展示面板 `.hero-showcase`（`default` 主题下是品牌色渐变+光晕的装饰卡片，展示 `displayName` / 卖点，`ink` 下为主题自己的样式）。移动端堆叠为单栏。
-- `centered`：居中单栏。kicker、大标题、副标题、按钮（居中）、脚注；**不渲染** `.hero-showcase`（E2E 断言 B 店无该元素）。
-- `editorial`：杂志首屏。顶部栏目线（`.editorial-rule`）、超大衬线标题（`.ink-display`）、分隔线、副标题与行动按钮，强调版式秩序与留白（`ink` 主题下最出效果，但其它主题也可用）。
+- `split`（参考 21st.dev Split Hero With Image Cards 改写）：上排左右两栏——左为 kicker + `title` 大标题（`text-balance`），右为 `subtitle` + 主/次 CTA + `footnote`；下排两张 16:10「图卡」：左卡为品牌渐变卡 `.hero-showcase`（`logoText` / `displayName` / `welcomeText` / `subText` + 三个卖点胶囊），右卡为预约面板插画（本周可约日历 + 时段胶囊 + 提示）。无外链图片。移动端堆叠为单栏。
+- `centered`（参考 21st.dev 3D Barbell Loader Hero 的版式与交互概念原创实现）：整张 `bg-primary` 大卡——左栏 kicker 胶囊、超大粗体 `title`、`subtitle`、主/次按钮；右栏 2D 杠铃片（CSS/SVG，弧排 `logoText` 与最大片重）；底部条为总重量（kg/lb）、每侧杠铃片多选（25/20/15/10/5，可点击切换）与「长按举起」按钮（按住约 1.1s 触发抬起反馈）。脚注置于卡片下方；**不渲染** `.hero-showcase`（E2E 断言 B 店无该元素）。
+- `editorial`（参考 21st.dev Editorial Image Hero 改写）：顶部刊头行（kicker / ISSUE / Est. 2026）→ 通栏横向「刊头图带」（语义令牌渐变 + 内联 SVG 日出/蒸汽/山丘，下沿渐隐 `.editorial-band-fade`）→ 12 栏网格：左 4 栏 tagline（`footerNote` + `footnote`），右 6 栏超大衬线标题（`.ink-display`）+ 副标题 + 主按钮 / 链接式次按钮 → 底部 `.editorial-rule`（E2E 断言 C 店存在该元素）。`ink` 主题下最出效果，但其它主题也可用。
 
 **stats**
 - `row`：一行 2~4 个指标，大数字 + 标签，轻分隔。
