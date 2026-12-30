@@ -100,6 +100,22 @@
 - 这些 ID 被 `ApiIntegrationTest`、`TenancyRlsIntegrationTest` 与导览页依赖；改动种子必须同步测试与文档。
 - E2E 会向主库写数据（如 `third@demo.local`、id=7/8 的预约）。跑完必须清理并复位序列，主库应保持 **5 用户 / 6 预约 / 3 页面**。**不要把测试写入留在主库 `saas_base`**。
 
+### 2.7 提交信息规范（中文 + Conventional Commits）
+
+- **格式**：`<type>(<scope>): <中文摘要>`（`scope` 可省略），例：`feat(landing): 按 21st.dev 参考重构落地页三个 hero 变体`。
+- **type** 只用：`feat` 新功能 · `fix` 缺陷修复 · `docs` 文档 · `style` 样式/格式（不改逻辑）· `refactor` 重构 · `perf` 性能 · `test` 测试 · `build` 构建/依赖/产物 · `chore` 杂项/初始化 · `revert` 回滚。破坏性变更在 type 后加 `!` 并在正文写明。
+- **语言**：摘要与正文一律用中文（专有名词、文件名、命令、代码标识符可保留原文）；摘要动词开头、不超过 50 字、结尾不加句号。
+- **正文**：用 `- ` 分点写清「改了什么、为什么、影响范围」，每行尽量不超过 72 字；一次提交只做一件事，前端源码与重新构建的 `backend/src/main/resources/static` 产物放在同一个提交。
+- 不要擅自改写已推送的历史（`push --force`）；写错了先与维护者确认，或追加修正提交。
+- 例：
+
+  ```
+  feat(landing): 按 21st.dev 参考重构落地页三个 hero 变体
+
+  - A 店 hero@split：改为左标题 / 右文案分栏 + 两张 16:10 图卡
+  - 样式只用语义令牌，不新增 npm 依赖
+  ```
+
 ---
 
 ## 3. 常用命令（Windows PowerShell 5.1）
@@ -162,6 +178,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\app.ps1 start | st
 - [ ] 主库 `saas_base` 恢复种子状态（5 用户 / 6 预约 / 3 页面），无 E2E 残留
 - [ ] 旧 demo 8000 仍正常，未被改动
 - [ ] 文档与实现一致
+- [ ] 提交信息符合 §2.7（中文 + Conventional Commits）
 
 ---
 
