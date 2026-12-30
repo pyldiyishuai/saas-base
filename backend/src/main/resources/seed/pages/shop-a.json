@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "variant": "split",
+      "props": {
+        "kicker": "A 理发店 · 专业版",
+        "title": "剪个好发型，从一次舒服的预约开始",
+        "subtitle": "在线预约、会员档案、套餐透明——这家店的前台，只有这一页。",
+        "primaryCta": { "label": "登录 / 注册", "href": "/login" },
+        "secondaryCta": { "label": "查看会员套餐", "href": "#pricing" },
+        "footnote": "页面由区块 Schema 渲染：hero@split + stats@row + features@grid + pricing@cards"
+      }
+    },
+    {
+      "id": "stats",
+      "type": "stats",
+      "variant": "row",
+      "props": {
+        "items": [
+          { "value": "92%", "label": "回头客比例" },
+          { "value": "8 位", "label": "驻店造型师" },
+          { "value": "< 5 分钟", "label": "平均预约等待" },
+          { "value": "1.2 万+", "label": "每年服务人次" }
+        ]
+      }
+    },
+    {
+      "id": "features",
+      "type": "features",
+      "variant": "grid",
+      "props": {
+        "title": "为什么选 A 理发店",
+        "subtitle": "三个最常被夸的点",
+        "items": [
+          { "title": "在线预约", "description": "选时间、选项目，到店直接开始，不用排队。" },
+          { "title": "会员档案", "description": "你的发质、偏好和历史造型，造型师都记得。" },
+          { "title": "价格透明", "description": "每个套餐写清楚包含什么，没有隐形加价。" }
+        ]
+      }
+    },
+    {
+      "id": "pricing",
+      "type": "pricing",
+      "variant": "cards",
+      "props": {
+        "title": "会员套餐",
+        "subtitle": "登录后即可在本店工作台预约",
+        "tiers": [
+          {
+            "name": "基础剪发",
+            "price": "¥68",
+            "period": "/ 次",
+            "description": "洗剪吹，适合日常修剪",
+            "features": ["洗剪吹一次", "发型建议"],
+            "cta": { "label": "登录后预约", "href": "/login" }
+          },
+          {
+            "name": "洗剪护",
+            "price": "¥128",
+            "period": "/ 次",
+            "description": "最受欢迎的到店套餐",
+            "features": ["洗剪吹一次", "头皮护理", "造型定型"],
+            "highlighted": true,
+            "cta": { "label": "登录后预约", "href": "/login" }
+          },
+          {
+            "name": "染烫造型",
+            "price": "¥398",
+            "period": "起",
+            "description": "含咨询与一次补色",
+            "features": ["染烫任选", "护理一次", "两周内补色"],
+            "cta": { "label": "先登录咨询", "href": "/login" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "testimonials",
+      "type": "testimonials",
+      "variant": "cards",
+      "props": {
+        "title": "顾客怎么说",
+        "items": [
+          { "quote": "第一次在线预约，到店真的不用等。剪完还给了日常打理的建议。", "author": "小林", "role": "会员 · 3 次到店" },
+          { "quote": "价格提前写清楚，这一点很舒服。", "author": "阿哲", "role": "会员 · 1 次到店" }
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "variant": "banner",
+      "props": {
+        "title": "准备好换个新造型了吗？",
+        "subtitle": "登录后在 A 理发店工作台预约，或者先注册成为本店会员。",
+        "button": { "label": "进入 A 理发店", "href": "/login" }
+      }
+    },
+    {
+      "id": "footer",
+      "type": "footer",
+      "variant": "simple",
+      "props": {
+        "note": "A 理发店 · 城市里的剪艺沙龙",
+        "links": [{ "label": "会员登录", "href": "/login" }],
+        "copyright": "© 2026 A 理发店 · 由 saas-base 区块 Schema 渲染"
+      }
+    }
+  ]
+}

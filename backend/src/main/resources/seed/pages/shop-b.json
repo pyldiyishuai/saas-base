@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "variant": "centered",
+      "props": {
+        "kicker": "B 健身房 · 免费版（3 人 / 3 条预约）",
+        "title": "免费版，也能认真训练",
+        "subtitle": "与 A 店同一份代码、同一套 default 主题包；换的只是令牌、文案、登录方式和这页区块 Schema。",
+        "primaryCta": { "label": "登录开始训练", "href": "/login" },
+        "secondaryCta": { "label": "看看本周团课", "href": "#classes" },
+        "footnote": "同一渲染引擎 · hero@centered · 免费版满 4 人会被套餐上限拦下"
+      }
+    },
+    {
+      "id": "stats",
+      "type": "stats",
+      "variant": "cards",
+      "props": {
+        "items": [
+          { "value": "6:00", "label": "工作日开门" },
+          { "value": "24h", "label": "自由训练区" },
+          { "value": "12 节", "label": "每周团课" }
+        ]
+      }
+    },
+    {
+      "id": "classes",
+      "type": "menu",
+      "variant": "cards",
+      "props": {
+        "title": "本周团课",
+        "subtitle": "同一个 menu 区块，在健身房这里被配置成了课程表",
+        "items": [
+          { "name": "燃脂搏击", "description": "周二 / 周四 19:30 · 45 分钟", "price": "团课", "tag": "热门" },
+          { "name": "力量入门", "description": "周三 20:00 · 教练带练三大项", "price": "团课", "tag": "新手" },
+          { "name": "周末流瑜伽", "description": "周六 10:00 · 60 分钟", "price": "团课" }
+        ]
+      }
+    },
+    {
+      "id": "features",
+      "type": "features",
+      "variant": "list",
+      "props": {
+        "title": "场馆里有什么",
+        "items": [
+          { "title": "自由力量区", "description": "深蹲架、硬拉台、哑铃 2.5~50kg 全套。" },
+          { "title": "有氧与拉伸", "description": "跑步机、划船机，以及一整面镜墙的拉伸区。" },
+          { "title": "体测与计划", "description": "每月一次体测，教练帮你更新训练计划。" }
+        ]
+      }
+    },
+    {
+      "id": "pricing",
+      "type": "pricing",
+      "variant": "cards",
+      "props": {
+        "title": "会籍",
+        "subtitle": "演示版免费套餐：成员上限 3 人、预约上限 3 条",
+        "tiers": [
+          {
+            "name": "免费版",
+            "price": "¥0",
+            "period": "/ 月",
+            "description": "当前租户正在使用的套餐",
+            "features": ["自由训练区", "每周 1 次团课", "成员上限 3 人"],
+            "highlighted": true,
+            "cta": { "label": "登录体验", "href": "/login" }
+          },
+          {
+            "name": "月卡",
+            "price": "¥199",
+            "period": "/ 月",
+            "description": "全时段 + 全部团课",
+            "features": ["不限团课", "体测每月 1 次", "储物柜"],
+            "cta": { "label": "登录咨询", "href": "/login" }
+          },
+          {
+            "name": "年卡",
+            "price": "¥1599",
+            "period": "/ 年",
+            "description": "折合 ¥133/月",
+            "features": ["含月卡全部权益", "2 节私教", "冻结 30 天"],
+            "cta": { "label": "登录咨询", "href": "/login" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "variant": "banner",
+      "props": {
+        "title": "第一次来 B 健身房？",
+        "subtitle": "用邮箱和密码登录；本店没有开启验证码登录，服务端会直接拒绝。",
+        "button": { "label": "去登录页", "href": "/login" }
+      }
+    },
+    {
+      "id": "footer",
+      "type": "footer",
+      "variant": "simple",
+      "props": {
+        "note": "B 健身房 · 燃力训练馆",
+        "links": [
+          { "label": "会员登录", "href": "/login" },
+          { "label": "本周团课", "href": "#classes" }
+        ],
+        "copyright": "© 2026 B 健身房 · themePack=default · buttonShape=pill"
+      }
+    }
+  ]
+}

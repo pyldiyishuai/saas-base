@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: saas-base
+  datasource:
+    # 应用账号：saas_app（无 BYPASSRLS、非表属主）——所有业务查询都受 RLS 约束
+    url: jdbc:postgresql://localhost:55432/saas_base
+    username: saas_app
+    password: saas_app_dev_password
+    hikari:
+      maximum-pool-size: 8
+      pool-name: saas-app
+  flyway:
+    # 迁移账号：saas_owner（表属主，只给 Flyway 用）
+    url: jdbc:postgresql://localhost:55432/saas_base
+    user: saas_owner
+    password: saas_owner_dev_password
+    locations: classpath:db/migration
+    # 迁移脚本里不用 Flyway 占位符；关掉可避免和 PostgreSQL 的 $json${...}$ 美元引用写法冲突
+    placeholder-replacement: false
+server:
+  port: 8080
+  error:
+    include-stacktrace: never
+    include-message: never
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+app:
+  security:
+    # 生产环境必须通过环境变量 SAAS_JWT_SECRET 覆盖（至少 32 字节）
+    jwt-secret: ${SAAS_JWT_SECRET:saas-base-demo-only-jwt-secret-change-me-0123456789abcdef}
+    jwt-ttl-minutes: 480
+  demo:
+    seed-on-startup: true
+    sms-code: "123456"
+  tenancy:
+    # Host 入口：<slug>.<base-domain>；本地为 shop-a.localhost
+    base-domain: localhost
+logging:
+  level:
+    root: INFO

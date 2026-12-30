@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:55432/saas_base_test
+    username: saas_app
+    password: saas_app_dev_password
+  flyway:
+    url: jdbc:postgresql://localhost:55432/saas_base_test
+    user: saas_owner
+    password: saas_owner_dev_password
+    clean-disabled: false

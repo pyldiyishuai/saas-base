@@ -1,0 +1,63 @@
+/*
+ * 主题包：default（明亮、清爽的通用商业主题）
+ *   - 令牌预设：卡片纯白、边框与弱文本从租户主色/前景色派生（color-mix），适配任意主色
+ *   - 默认视觉风格：大圆角卡片、柔和的双径向渐变背景、无衬线展示字体
+ * 只用颜色令牌，不写死某一家租户的品牌色：A 理发店（紫）、B 健身房（蓝）共用本主题包。
+ */
+html[data-theme="default"] {
+  --card: #ffffff;
+  --card-foreground: color-mix(in oklab, var(--brand-foreground) 92%, var(--brand-primary));
+  --muted: color-mix(in oklab, var(--brand-primary) 5%, #f6f6fa);
+  --muted-foreground: color-mix(in oklab, var(--brand-foreground) 55%, #ffffff);
+  --border: color-mix(in oklab, var(--brand-primary) 12%, #e3e3ec);
+  --input-bg: #ffffff;
+  --card-radius: 1.1rem;
+  --input-radius: 0.65rem;
+  --display-font: ui-sans-serif, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --body-font: ui-sans-serif, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+html[data-theme="default"] .page-canvas {
+  background-image:
+    radial-gradient(58rem 36rem at 88% -10%, color-mix(in oklab, var(--primary) 17%, transparent), transparent 62%),
+    radial-gradient(44rem 30rem at -12% 6%, color-mix(in oklab, var(--accent) 75%, transparent), transparent 60%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+html[data-theme="default"] .theme-noise {
+  display: none;
+}
+
+/* 落地页顶栏：毛玻璃 + 品牌色细线 */
+html[data-theme="default"] .site-header {
+  background: color-mix(in oklab, var(--background) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid color-mix(in oklab, var(--primary) 10%, transparent);
+}
+
+/* Hero 右侧的品牌展示面板（default 主题专属装饰） */
+html[data-theme="default"] .hero-showcase {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--primary) 30%, transparent), transparent 55%),
+    linear-gradient(150deg, color-mix(in oklab, var(--primary) 92%, #ffffff) 0%, var(--primary-dark) 100%);
+  box-shadow:
+    0 30px 60px -30px color-mix(in oklab, var(--primary) 55%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* 登录页左侧品牌面板 */
+html[data-theme="default"] .login-brand-panel {
+  background:
+    radial-gradient(80% 60% at 85% 10%, rgba(255, 255, 255, 0.22), transparent 60%),
+    linear-gradient(155deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--primary-foreground);
+}
+
+/* 登录页右侧背景 */
+html[data-theme="default"] .login-form-panel {
+  background-image:
+    radial-gradient(40rem 26rem at 100% 0%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 65%),
+    radial-gradient(32rem 22rem at 0% 100%, color-mix(in oklab, var(--accent) 60%, transparent), transparent 65%);
+}

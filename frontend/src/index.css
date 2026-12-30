@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "./themes/default.css";
+@import "./themes/ink.css";
+
+/*
+ * saas-base 样式入口
+ *
+ * 令牌链路：租户 brand_config.tokens (#RRGGBB) -> JS 写入 <html> 上的 --brand-* 变量
+ *          -> 这里把 --brand-* 映射成语义变量 --primary / --background / ... 
+ *          -> @theme inline 再把语义变量映射成 Tailwind 工具类（bg-primary / text-foreground ...）
+ *
+ * 主题包（[data-theme="default|ink"]）负责：卡片/边框/圆角/展示字体/背景装饰等"默认视觉风格"；
+ * 组件变体（[data-button="rounded|pill"]）负责：按钮与选项卡的圆角形状。
+ */
+:root {
+  /* 无租户主题时的兜底令牌（平台导览页使用） */
+  --brand-primary: #7c3aed;
+  --brand-primary-dark: #5b21b6;
+  --brand-accent: #ede9fe;
+  --brand-background: #fbfaff;
+  --brand-foreground: #17112b;
+  --brand-on-primary: #ffffff;
+
+  --primary: var(--brand-primary);
+  --primary-dark: var(--brand-primary-dark);
+  --primary-foreground: var(--brand-on-primary);
+  --accent: var(--brand-accent);
+  --background: var(--brand-background);
+  --foreground: var(--brand-foreground);
+  --ring: var(--brand-primary);
+
+  --card: #ffffff;
+  --card-foreground: var(--brand-foreground);
+  --muted: #f4f2fa;
+  --muted-foreground: #6b6480;
+  --border: #e6e2f0;
+  --input-bg: #ffffff;
+  --danger: #dc2626;
+  --success: #059669;
+
+  --button-radius: 0.65rem;
+  --card-radius: 1.1rem;
+  --input-radius: 0.65rem;
+  --display-font: ui-sans-serif, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --body-font: ui-sans-serif, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 组件变体：由租户 brand_config.buttonShape 控制（<html data-button>） */
+[data-button="rounded"] {
+  --button-radius: 0.65rem;
+}
+[data-button="pill"] {
+  --button-radius: 9999px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-dark: var(--primary-dark);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --font-sans: var(--body-font);
+  --font-display: var(--display-font);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--body-font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* 不加 background/color 过渡：品牌配置到达后立即切换整套令牌，避免暗色主题先闪一下亮色再渐变 */
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* 平台导览页的渐变标题（不用于租户页面） */
+.text-gradient-brand {
+  background: linear-gradient(115deg, var(--brand-primary) 10%, #2563eb 55%, #0ea5e9 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 提示条（错误 / 信息 / 成功）：颜色从语义令牌派生，明暗主题通用 */
+.alert {
+  border-radius: var(--input-radius);
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.alert-danger {
+  border-color: color-mix(in oklab, var(--danger) 32%, transparent);
+  background: color-mix(in oklab, var(--danger) 9%, transparent);
+  color: var(--danger);
+}
+.alert-info {
+  border-color: color-mix(in oklab, var(--primary) 30%, transparent);
+  background: color-mix(in oklab, var(--primary) 8%, transparent);
+  color: var(--foreground);
+}
+.alert-success {
+  border-color: color-mix(in oklab, var(--success) 32%, transparent);
+  background: color-mix(in oklab, var(--success) 9%, transparent);
+  color: var(--success);
+}
+
+/* 终端样式的 JSON / HTTP 响应展示框 */
+.terminal-box {
+  border-radius: var(--input-radius);
+  border: 1px solid var(--border);
+  background: #0f0d1a;
+  color: #e9e6f7;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.75rem;
+  line-height: 1.65;
+}
+html[data-theme="ink"] .terminal-box {
+  background: #060504;
+  border-color: #2c2622;
+}
+
+/* 细滚动条（终端/JSON 展示区） */
+.thin-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

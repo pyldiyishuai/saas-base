@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "variant": "editorial",
+      "props": {
+        "kicker": "SPECIALTY COFFEE · EST. 2026",
+        "title": "今天想喝点什么？",
+        "subtitle": "手冲、冷萃与季节限定，都在这一杯里。墨色吧台，熔岩橙的光。",
+        "primaryCta": { "label": "登录，预订你的那一杯", "href": "/login" },
+        "secondaryCta": { "label": "先看看菜单", "href": "#menu" },
+        "footnote": "ink 主题包 · hero@editorial · 同一套区块引擎，完全不同的版面"
+      }
+    },
+    {
+      "id": "numbers",
+      "type": "stats",
+      "variant": "cards",
+      "props": {
+        "title": "吧台日常",
+        "items": [
+          { "value": "12 支", "label": "在架手冲豆单" },
+          { "value": "200+", "label": "日出杯数" },
+          { "value": "3 段", "label": "浅、中、深烘焙" }
+        ]
+      }
+    },
+    {
+      "id": "menu",
+      "type": "menu",
+      "variant": "list",
+      "props": {
+        "title": "今日菜单",
+        "subtitle": "手冲按豆单轮换，季节限定售完即止。",
+        "items": [
+          { "name": "耶加雪菲 · 手冲", "description": "柑橘、茉莉花、蜂蜜尾韵", "price": "¥38", "tag": "花香" },
+          { "name": "冷萃咖啡", "description": "低温慢萃 12 小时，坚果与可可", "price": "¥32" },
+          { "name": "燕麦拿铁", "description": "浅烘拼配 + 燕麦奶，顺滑不腻", "price": "¥34" },
+          { "name": "季节限定 · 桂花拿铁", "description": "九月桂花，限定到深秋", "price": "¥36", "tag": "限定" }
+        ]
+      }
+    },
+    {
+      "id": "features",
+      "type": "features",
+      "variant": "list",
+      "props": {
+        "title": "为什么在这里喝",
+        "items": [
+          { "title": "每周轮换豆单", "description": "三家烘焙商轮换，手冲前可以闻干香。" },
+          { "title": "吧台座位", "description": "看得见冲煮过程的六个位置，适合一个人来。" },
+          { "title": "会员预订", "description": "登录后预订挂耳礼盒和吧台体验，到店直接取。" }
+        ]
+      }
+    },
+    {
+      "id": "voices",
+      "type": "testimonials",
+      "variant": "quotes",
+      "props": {
+        "title": "熟客说",
+        "items": [
+          { "quote": "灯是暗的，咖啡是亮的。吧台那一排位置，坐下就不想走。", "author": "阿野", "role": "每周三来的熟客" },
+          { "quote": "没想到一家咖啡店的会员页，也能做得像一本杂志。", "author": "Momo", "role": "第一次来的访客" }
+        ]
+      }
+    },
+    {
+      "id": "join",
+      "type": "cta",
+      "variant": "boxed",
+      "props": {
+        "title": "第一次来？",
+        "subtitle": "用邮箱或手机号登录，预订你的第一杯。",
+        "button": { "label": "登录 / 注册", "href": "/login" }
+      }
+    },
+    {
+      "id": "footer",
+      "type": "footer",
+      "variant": "columns",
+      "props": {
+        "note": "C 咖啡 · 城市角落的手冲吧台",
+        "links": [
+          { "label": "会员登录", "href": "/login" },
+          { "label": "今日菜单", "href": "#menu" }
+        ],
+        "copyright": "© 2026 C 咖啡 · themePack=ink · 区块 Schema 渲染"
+      }
+    }
+  ]
+}

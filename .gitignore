@@ -1,0 +1,24 @@
+# Build output
+target/
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Note: backend/src/main/resources/static/ (Vite build output) IS committed on purpose,
+# so a fresh clone can run `mvn test` / package / start without building the frontend first.
+
+# Logs / local env
+*.log
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.iml
+*.swp
